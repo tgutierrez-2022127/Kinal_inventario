@@ -1,0 +1,24 @@
+<div class="encabezado">
+  <h2>Productos</h2>
+</div>
+
+<table class="tabla">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Categoría</th>
+      <th>Precio</th>
+      <th>Stock</th>
+      <th>Stock Mínimo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let producto of productos">
+      <td>{{ producto.nombre }}</td>
+      <td>{{ producto.categoria?.nombre || '-' }}</td>
+      <td>Q{{ producto.precio }}</td>
+      <td>{{ producto.stock }}</td>
+      <td>{{ producto.stockMinimo }}</td>
+    </tr>
+  </tbody>
+</table>

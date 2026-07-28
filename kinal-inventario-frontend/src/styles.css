@@ -1,0 +1,505 @@
+/* ============================================================
+   FRUTIGER AERO + FUTURISTA + ANIMACIONES
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700;800;900&display=swap');
+
+/* ===== RESET ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b1120 0%, #1a2a4a 40%, #0d4a6a 70%, #0b2d4a 100%);
+  background-attachment: fixed;
+  color: #ffffff;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ============================================================
+   FONDO CON PARTÍCULAS MOVIÉNDOSE
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, rgba(0, 255, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 30% 60%, rgba(0, 200, 255, 0.4), transparent),
+    radial-gradient(2px 2px at 50% 10%, rgba(0, 255, 200, 0.5), transparent),
+    radial-gradient(2px 2px at 70% 80%, rgba(100, 200, 255, 0.4), transparent),
+    radial-gradient(2px 2px at 90% 30%, rgba(0, 255, 255, 0.5), transparent),
+    radial-gradient(2px 2px at 15% 85%, rgba(0, 200, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 85% 15%, rgba(0, 255, 200, 0.4), transparent),
+    radial-gradient(2px 2px at 45% 45%, rgba(0, 255, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 65% 55%, rgba(0, 200, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 25% 35%, rgba(0, 255, 200, 0.3), transparent);
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 0;
+  animation: particles-float 6s ease-in-out infinite alternate;
+}
+
+@keyframes particles-float {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.05); }
+}
+
+/* ============================================================
+   BURBUJAS FLOTANTES (3 niveles)
+   ============================================================ */
+.bubble {
+  position: fixed;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(0, 255, 255, 0.10), rgba(0, 150, 255, 0.02));
+  border: 1px solid rgba(0, 255, 255, 0.04);
+  pointer-events: none;
+  z-index: 0;
+  animation: float-bubble 6s ease-in-out infinite alternate;
+}
+
+.bubble:nth-child(1) {
+  width: 350px;
+  height: 350px;
+  top: -100px;
+  left: -100px;
+  animation-delay: 0s;
+  animation-duration: 8s;
+}
+.bubble:nth-child(2) {
+  width: 250px;
+  height: 250px;
+  bottom: -50px;
+  right: -50px;
+  animation-delay: 2s;
+  animation-duration: 7s;
+}
+.bubble:nth-child(3) {
+  width: 180px;
+  height: 180px;
+  top: 35%;
+  right: 5%;
+  animation-delay: 4s;
+  animation-duration: 9s;
+}
+.bubble:nth-child(4) {
+  width: 120px;
+  height: 120px;
+  bottom: 20%;
+  left: 5%;
+  animation-delay: 1s;
+  animation-duration: 6s;
+}
+
+@keyframes float-bubble {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+  100% { transform: translate(40px, -50px) scale(1.15); opacity: 0.7; }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: rgba(0, 255, 255, 0.03); border-radius: 10px; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00d4ff, #0088cc);
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+/* ============================================================
+   NAVBAR - CON ANIMACIÓN
+   ============================================================ */
+.navbar {
+  background: rgba(10, 20, 40, 0.70);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.06);
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.3);
+  animation: nav-slide-down 0.8s ease-out;
+}
+
+@keyframes nav-slide-down {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   LOGO CON ANIMACIÓN DE GRADIENTE
+   ============================================================ */
+.navbar__brand {
+  font-family: 'Orbitron', monospace;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  background: linear-gradient(135deg, #00d4ff 0%, #00ffaa 25%, #00d4ff 50%, #0088cc 75%, #00d4ff 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 4s ease-in-out infinite;
+  text-shadow: 0 0 50px rgba(0, 212, 255, 0.05);
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================================================
+   ENLACES DEL NAVBAR
+   ============================================================ */
+.navbar__links {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+}
+
+.navbar__links a {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 24px;
+  border-radius: 12px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  position: relative;
+}
+
+.navbar__links a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(0, 200, 150, 0.05));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.navbar__links a:hover::before {
+  opacity: 1;
+}
+
+.navbar__links a:hover {
+  color: #ffffff;
+  background: rgba(0, 212, 255, 0.06);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 30px rgba(0, 212, 255, 0.06);
+  border-color: rgba(0, 212, 255, 0.08);
+}
+
+.navbar__links a.activo {
+  color: #00d4ff;
+  background: rgba(0, 212, 255, 0.08);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.06);
+  border-color: rgba(0, 212, 255, 0.10);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.navbar__links a.activo::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, #00d4ff, #00ffaa);
+  border-radius: 2px;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+  animation: line-pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.04); }
+  50% { box-shadow: 0 0 60px rgba(0, 212, 255, 0.12); }
+}
+
+@keyframes line-pulse {
+  0%, 100% { width: 40%; opacity: 1; }
+  50% { width: 60%; opacity: 0.5; }
+}
+
+/* ============================================================
+   BOTÓN CERRAR SESIÓN
+   ============================================================ */
+.navbar__auth button {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.10), rgba(0, 200, 150, 0.03));
+  border: 1px solid rgba(0, 212, 255, 0.06);
+  color: #00d4ff;
+  padding: 8px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.02);
+}
+
+.navbar__auth button:hover {
+  background: rgba(0, 212, 255, 0.12);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 35px rgba(0, 212, 255, 0.08);
+  border-color: rgba(0, 212, 255, 0.12);
+}
+
+/* ============================================================
+   CONTENEDOR PRINCIPAL - ANIMACIÓN DE ENTRADA
+   ============================================================ */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  position: relative;
+  z-index: 1;
+  animation: container-entry 0.8s ease-out;
+}
+
+@keyframes container-entry {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   ENCABEZADO DE PÁGINA
+   ============================================================ */
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  padding: 20px 30px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 20px;
+  border: 1px solid rgba(0, 212, 255, 0.04);
+  backdrop-filter: blur(10px);
+  animation: header-float 3s ease-in-out infinite alternate;
+}
+
+@keyframes header-float {
+  0% { transform: translateY(0); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); }
+  100% { transform: translateY(-4px); box-shadow: 0 8px 40px rgba(0, 212, 255, 0.04); }
+}
+
+.encabezado h2 {
+  font-family: 'Orbitron', monospace;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #00d4ff 0%, #00ffaa 30%, #00d4ff 60%, #0088cc 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 4s ease-in-out infinite;
+}
+
+/* ============================================================
+   BOTÓN NUEVO
+   ============================================================ */
+.btn {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.10), rgba(0, 200, 150, 0.03));
+  color: #00d4ff;
+  padding: 12px 30px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 1px solid rgba(0, 212, 255, 0.06);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 25px rgba(0, 212, 255, 0.02);
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(0, 212, 255, 0.04), transparent);
+  transform: rotate(45deg) translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn:hover::after {
+  transform: rotate(45deg) translateX(100%);
+}
+
+.btn:hover {
+  background: rgba(0, 212, 255, 0.10);
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 8px 40px rgba(0, 212, 255, 0.08);
+  border-color: rgba(0, 212, 255, 0.12);
+}
+
+/* ============================================================
+   TABLAS CON ANIMACIÓN
+   ============================================================ */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.015);
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 212, 255, 0.03);
+  box-shadow: 0 8px 50px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s ease;
+  animation: table-entry 0.6s ease-out;
+}
+
+@keyframes table-entry {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tabla:hover {
+  box-shadow: 0 12px 70px rgba(0, 0, 0, 0.25);
+  border-color: rgba(0, 212, 255, 0.06);
+}
+
+.tabla thead {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.04), rgba(0, 200, 150, 0.02));
+  border-bottom: 2px solid rgba(0, 212, 255, 0.04);
+}
+
+.tabla th {
+  padding: 18px 24px;
+  text-align: left;
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(0, 212, 255, 0.6);
+}
+
+.tabla td {
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  transition: all 0.3s ease;
+}
+
+.tabla tbody tr {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tabla tbody tr:hover {
+  background: rgba(0, 212, 255, 0.03);
+  transform: scale(1.005) translateX(6px);
+  box-shadow: inset 0 0 40px rgba(0, 212, 255, 0.02);
+}
+
+/* ============================================================
+   BADGES CON ANIMACIÓN
+   ============================================================ */
+.tipo-entrada {
+  background: linear-gradient(135deg, rgba(0, 255, 170, 0.08), rgba(0, 200, 150, 0.02));
+  color: #00ffaa;
+  font-weight: 700;
+  padding: 5px 16px;
+  border-radius: 10px;
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(0, 255, 170, 0.06);
+  text-transform: uppercase;
+  font-family: 'Orbitron', monospace;
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
+.tipo-salida {
+  background: linear-gradient(135deg, rgba(255, 100, 100, 0.08), rgba(200, 50, 50, 0.02));
+  color: #ff6b6b;
+  font-weight: 700;
+  padding: 5px 16px;
+  border-radius: 10px;
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255, 100, 100, 0.06);
+  text-transform: uppercase;
+  font-family: 'Orbitron', monospace;
+  animation: badge-pulse-red 2s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 170, 0.02); }
+  50% { box-shadow: 0 0 40px rgba(0, 255, 170, 0.08); }
+}
+
+@keyframes badge-pulse-red {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 100, 100, 0.02); }
+  50% { box-shadow: 0 0 40px rgba(255, 100, 100, 0.08); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 992px) {
+  .container { padding: 20px; }
+  .navbar { padding: 14px 20px; }
+  .encabezado { padding: 16px 20px; }
+  .encabezado h2 { font-size: 20px; }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+  .navbar__links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+  .navbar__links a {
+    font-size: 11px;
+    padding: 6px 14px;
+  }
+  .encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .encabezado h2 { font-size: 18px; }
+  .tabla th, .tabla td { padding: 12px 14px; font-size: 12px; }
+  .btn { padding: 10px 20px; font-size: 12px; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 10px; }
+  .tabla th, .tabla td { padding: 8px 10px; font-size: 10px; }
+  .tabla th { font-size: 8px; letter-spacing: 0.5px; }
+  .tipo-entrada, .tipo-salida { font-size: 9px; padding: 3px 10px; }
+}

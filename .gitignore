@@ -1,0 +1,30 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Angular
+.angular/
+dist/
+kinal-inventario-frontend/.angular/
+kinal-inventario-frontend/dist/
+
+# Archivos de entorno
+.env
+.env.local
+backend/.env
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Prisma
+*.db
+*.sqlite
+
+# Build
+backend/dist/

@@ -1,0 +1,20 @@
+<div class="encabezado">
+  <h2>Categorías</h2>
+</div>
+
+<table class="tabla">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Productos</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let categoria of categorias">
+      <td>{{ categoria.nombre }}</td>
+      <td>{{ categoria.descripcion || '-' }}</td>
+      <td>{{ categoria._count?.productos || 0 }}</td>
+    </tr>
+  </tbody>
+</table>

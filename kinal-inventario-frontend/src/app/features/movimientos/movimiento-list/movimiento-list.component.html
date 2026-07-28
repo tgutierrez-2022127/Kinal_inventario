@@ -1,0 +1,29 @@
+<div class="encabezado">
+  <h2>Movimientos</h2>
+</div>
+
+<table class="tabla">
+  <thead>
+    <tr>
+      <th>Producto</th>
+      <th>Tipo</th>
+      <th>Cantidad</th>
+      <th>Motivo</th>
+      <th>Fecha</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let movimiento of movimientos">
+      <td>{{ movimiento.producto?.nombre || '-' }}</td>
+      <td>
+        <span [class.tipo-entrada]="movimiento.tipo === 'ENTRADA'"
+              [class.tipo-salida]="movimiento.tipo === 'SALIDA'">
+          {{ movimiento.tipo }}
+        </span>
+      </td>
+      <td>{{ movimiento.cantidad }}</td>
+      <td>{{ movimiento.motivo || '-' }}</td>
+      <td>{{ movimiento.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+    </tr>
+  </tbody>
+</table>
